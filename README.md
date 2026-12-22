@@ -144,7 +144,7 @@ security events back to it.
 ├── nim-plus.md             # Phase 2: NGINX Plus + Instance Manager
 ├── waf-dos.md              # Phase 3: App Protect WAF + DoS
 ├── ngf.md                  # NGINX Gateway Fabric cluster
-├── configs/                # Open Source configuration set
+├── oss-configs/            # Open Source configuration set
 │   ├── nginx.conf
 │   ├── mime.types
 │   └── conf.d/             # logging, backend, cache, compress,
@@ -208,14 +208,14 @@ and the AI edges that were evaluated but not tested.
 Two complete, working configuration sets are kept side by side so the
 Open Source and Plus setups can be compared file by file.
 
-**`configs/` (Open Source)** — `00-logging`, `backend`, `cache`,
+**`oss-configs/` (Open Source)** — `00-logging`, `backend`, `cache`,
 `compress`, `connection-limit`, `default`, `health`, `https`,
 `rate-limit`, `static`.
 
 **`plus-config/` (NGINX Plus)** — a parallel set, not a superset. The
 core files share names with the Open Source set but their contents
 evolved for the Plus lab (zone sync, API-managed upstreams, NIM-published
-configuration), `mime.types` exists only in `configs/`, and
+configuration), `mime.types` exists only in `oss-configs/`, and
 `stream.conf` exists only here. On top of that, the Plus-only pieces:
 
 | File | Purpose |
@@ -260,7 +260,7 @@ and the output we observed. The general shape is:
    nodes plus a backend host (Ubuntu 24.04 LTS in our lab).
 2. Stage all packages on the bastion and copy them to the nodes; the
    nodes never reach the internet directly.
-3. Apply the configuration set for the phase (`configs/` for Open
+3. Apply the configuration set for the phase (`oss-configs/` for Open
    Source, `plus-config/` for Plus), adapting addresses and
    certificate paths.
 4. Validate before every reload:

@@ -156,6 +156,9 @@ security events back to it.
 │                           # Plus-only files: API + dashboard,
 │                           # blocklist, cache purge, CONNECT proxy,
 │                           # DoS monitoring, Prometheus, dynamic SSL
+├── agent-conf/             # NGINX Agent configuration (per node)
+│   └── nginx-agent.conf    # NIM connection, mTLS, instance group,
+│                           # Plus API and metrics collection
 ├── high-availability/
 │   ├── keepalived/         # primary.conf / backup.conf (VRRP)
 │   ├── scripts/            # Elastic IP failover script
@@ -228,6 +231,14 @@ configuration), `mime.types` exists only in `oss-configs/`, and
 | `prometheus-metrics.conf` | F5 Prometheus module `/metrics` endpoint |
 | `ssl.conf` | Dynamic certificates from the key-value store |
 | `stream.conf` | Stream (L4) configuration, incl. zone sync listener |
+
+**`agent-conf/` (NGINX Agent)** — `nginx-agent.conf`, the per-node
+Agent configuration that connects each Plus instance to NIM: server
+address, mTLS certificates, instance group, and Plus API metrics
+collection. Unlike the configuration sets above, this file is
+node-specific and is not part of the NIM-published group
+configuration; each node carries its own copy at
+`/etc/nginx-agent/nginx-agent.conf`.
 
 > These are lab configurations. Addresses, hostnames and certificate
 > paths refer to the lab environment and must be adapted before any
@@ -325,6 +336,8 @@ The full comparison, including where Open Source is enough, is in
 - The forward proxy, blocklist and DoS monitoring endpoints are
   restricted in configuration; review the `allow`/`deny` rules before
   adapting any file.
+- `agent-conf/nginx-agent.conf` references the Agent mTLS material;
+  the certificates and keys themselves are not in this repository.
 
 ---
 
